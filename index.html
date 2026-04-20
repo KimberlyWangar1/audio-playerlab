@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Audio Player</title>
+  <style>
+    body {
+      background: #fff0f6;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      background: #ffd1e3;
+      border-radius: 18px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+      padding: 2.5rem 2.5rem 2rem 2.5rem;
+      min-width: 320px;
+      max-width: 95vw;
+      text-align: center;
+    }
+    button {
+      background: #c2185b;
+      color: #fff;
+      border: none;
+      border-radius: 2em;
+      padding: 0.55em 1.6em;
+      margin: 0.4em 0.7em 0.4em 0.7em;
+      font-size: 1.08em;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(194,24,91,0.08);
+      transition: background 0.18s, transform 0.13s, box-shadow 0.18s;
+      outline: none;
+      letter-spacing: 0.02em;
+      min-width: 70px;
+      min-height: 2.2em;
+      display: inline-block;
+    }
+    button:hover, button:focus {
+      background: #ad1457;
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 4px 16px rgba(194,24,91,0.13);
+    }
+    button:active {
+      background: #880e4f;
+      transform: scale(0.98);
+    }
+    input[type="range"] {
+      margin: 0.3em;
+    }
+    select {
+      background: #fff;
+      color: #c2185b;
+      border: 2px solid #c2185b;
+      border-radius: 2em;
+      padding: 0.45em 1.5em 0.45em 1em;
+      font-size: 1.08em;
+      font-weight: 500;
+      margin: 0.4em 0.7em 0.4em 0.7em;
+      outline: none;
+      transition: border 0.18s, box-shadow 0.18s;
+      box-shadow: 0 2px 8px rgba(194,24,91,0.07);
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      cursor: pointer;
+      min-width: 90px;
+      text-align: center;
+    }
+    select:focus, select:hover {
+      border: 2px solid #ad1457;
+      box-shadow: 0 4px 16px rgba(194,24,91,0.13);
+    }
+    select option {
+      color: #c2185b;
+      background: #fff0f6;
+      font-weight: 500;
+    }
+    .container p label[for="speed"] {
+      font-weight: 600;
+      color: #ad1457;
+      margin-right: 0.5em;
+    }
+  </style>
+</head>
+<body>
+
+
+        <div class="container">
+  
+
+    <audio id="myAudio" src="audio.mp3.mp3"></audio>
+
+    <p>
+      Time: <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+    </p>
+
+    <p>
+      <label>Seek: </label>
+      <input type="range" id="seekBar" min="0" max="100" step="0.1" value="0" />
+    </p>
+
+    <!-- play , pause and skip buttons -->
+    <p>
+      <button onclick="skip(-10)">-10s</button>
+      <button id="playBtn" onclick="togglePlay()">Play</button>
+      <button onclick="skip(10)">+10s</button>
+    </p>
+
+    <!-- volume button -->
+    <p>
+      <label>Volume: </label>
+      <input type="range" id="volSlider" min="0" max="1" step="0.01" value="1"
+             oninput="setVolume(this.value)" />
+      <span id="volDisplay">100%</span>
+    </p>
+
+
+    <!-- mute button -->
+    <p>
+      <button id="muteBtn" onclick="toggleMute()">Mute</button>
+    </p>
+
+    <!-- loop button -->
+    <p>
+      <button id="loopBtn" onclick="toggleLoop()">Loop: Off</button>
+    </p>
+
+    <!-- playback speed -->
+    <p>
+      <label for="speed">Speed: </label>
+      <select id="speed" onchange="setSpeed(this.value)">
+        <option value="0.5">0.5x</option>
+        <option value="0.75">0.75x</option>
+        <option value="1" selected>1x (normal)</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2x</option>
+      </select>
+    </p>
+  </div>
+
+  
+
+   
+  <script src="player.js"></script>
+
+</body>
+</html>
